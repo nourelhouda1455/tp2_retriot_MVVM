@@ -5,6 +5,6 @@ import com.example.patients.di.AppContainer
 
 class PatientsApplication : Application() {
     val container: AppContainer by lazy {
-        AppContainer()
+        AppContainer(this)
     }
 }

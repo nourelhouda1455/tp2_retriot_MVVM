@@ -1,0 +1,27 @@
+TP Chapitre 5 - Persistance locale
+Exercice 1 : Choix des solutions de stockage
+
+1. La langue choisie par l'utilisateur
+Solution : Preferences DataStore
+Justification : La langue est une valeur simple qui peut être stockée sous forme de clé et de valeur.
+
+2. Les 2 000 consultations d'un patient, filtrées par date
+Solution : Room (SQLite)
+Justification : Room permet de stocker beaucoup d'enregistrements et de faire des recherches et des filtres par date.
+
+3. La date de la dernière synchronisation avec l'API
+Solution : Preferences DataStore
+Justification : La date peut être enregistrée sous forme d'un seul nombre de type Long représentant les millisecondes.
+
+4. Le profil du soignant : nom, spécialité, numéro d'ordre
+Solution : Typed DataStore
+Justification : Le profil contient plusieurs informations liées qui peuvent être stockées ensemble sous forme d'un objet JSON.
+
+5. Le jeton JWT renvoyé par /login
+Solution : Stockage chiffré
+Justification : Le jeton JWT est une information sensible qui doit être protégée et ne doit jamais être stockée en clair.
+
+6. La photo de la carte d'identité du patient
+Solution : Fichier
+Justification : Une photo est un fichier binaire volumineux. On peut enregistrer son chemin dans Room.
+

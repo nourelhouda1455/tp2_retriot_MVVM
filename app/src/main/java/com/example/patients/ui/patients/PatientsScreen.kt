@@ -53,6 +53,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.patients.data.model.Patient
 import com.example.patients.data.model.PatientRequest
+import androidx.compose.material3.CardDefaults
+import androidx.compose.ui.graphics.Color
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,6 +68,7 @@ fun PatientsScreen(
     )
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val successState = uiState as? PatientsUiState.Success
     val currentStatut by viewModel.selectedStatut.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
@@ -106,6 +112,40 @@ fun PatientsScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
+            // Offline indicator
+            if (successState?.horsLigne == true) {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFFFFF3E0)
+                    )
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp)
+                    ) {
+                        Text(
+                            text = "Hors ligne",
+                            color = Color(0xFFE65100),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+
+                        Text(
+                            text = successState.derniereSynchro?.let {
+                                "Dernière synchronisation : ${
+                                    SimpleDateFormat(
+                                        "dd/MM/yyyy HH:mm",
+                                        Locale.getDefault()
+                                    ).format(Date(it))
+                                }"
+                            } ?: "Aucune synchronisation précédente",
+                            color = Color(0xFF795548),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                }
+            }
             // Filter Chips for Status Selection
             Row(
                 modifier = Modifier

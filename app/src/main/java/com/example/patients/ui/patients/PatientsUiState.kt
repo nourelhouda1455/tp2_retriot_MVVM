@@ -4,10 +4,13 @@ package com.example.patients.ui.patients
 import com.example.patients.data.model.Patient
 
 sealed interface PatientsUiState {
+
     data object Loading : PatientsUiState
 
     data class Success(
-        val patients: List<Patient>
+        val patients: List<Patient>,
+        val horsLigne: Boolean = false,
+        val derniereSynchro: Long? = null
     ) : PatientsUiState
 
     data class Error(
